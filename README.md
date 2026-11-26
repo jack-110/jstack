@@ -1,6 +1,6 @@
 # jstack
 
-Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `technical-writing/`, and `socratic-tutor/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
+Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `technical-writing/`, `socratic-tutor/`, and `thermo-nuclear-code-quality-review/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
 
 ## Layout
 
@@ -16,8 +16,11 @@ jstack/
 │   ├── technical-writing/
 │   │   ├── SKILL.md         # Technical writing skill
 │   │   └── agents/openai.yaml
-│   └── socratic-tutor/
-│       └── SKILL.md         # Socratic tutor skill
+│   ├── socratic-tutor/
+│   │   └── SKILL.md         # Socratic tutor skill
+│   └── thermo-nuclear-code-quality-review/
+│       ├── SKILL.md         # Strict maintainability review
+│       └── agents/openai.yaml
 └── README.md
 ```
 
@@ -146,7 +149,7 @@ Publish from a public git repository at [cursor.com/marketplace/publish](https:/
 
 ## Load it in Codex
 
-`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same three skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke that skill as `$technical-writing`.
+`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same four skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke that skill as `$technical-writing`.
 
 Install it into the user Codex home, not this repo. The copy is what Codex loads when you open another directory. From the repo root:
 
@@ -158,3 +161,7 @@ codex plugin add jstack@personal
 ```
 
 The marketplace catalog for that install lives at `~/.codex/local-marketplaces/personal/.agents/plugins/marketplace.json`. After you change a skill here, run the `rsync` again and restart Codex. In any thread, ask for a sequence diagram or a tutoring session, or invoke a skill by name: `$flow-chart`, `$technical-writing`, `$socratic-tutor`.
+
+## Strict code quality review
+
+Invoke `$thermo-nuclear-code-quality-review` for a deep maintainability review of abstractions, large files, and complex branching. This skill runs only when explicitly requested in both Cursor and Codex.
