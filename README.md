@@ -1,6 +1,6 @@
 # jstack
 
-Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `technical-writing/`, `socratic-tutor/`, and `thermo-nuclear-code-quality-review/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
+Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `technical-writing/`, `socratic-tutor/`, `thermo-nuclear-code-quality-review/`, `thermo-nuclear-review/`, and `thermos/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
 
 ## Layout
 
@@ -18,9 +18,16 @@ jstack/
 │   │   └── agents/openai.yaml
 │   ├── socratic-tutor/
 │   │   └── SKILL.md         # Socratic tutor skill
+│   ├── thermo-nuclear-review/
+│   │   ├── SKILL.md         # Correctness and security review
+│   │   └── agents/openai.yaml
+│   ├── thermos/
+│   │   ├── SKILL.md         # Combined review orchestration
+│   │   └── agents/openai.yaml
 │   └── thermo-nuclear-code-quality-review/
 │       ├── SKILL.md         # Strict maintainability review
 │       └── agents/openai.yaml
+├── agents/                 # Two Cursor review subagent prompts
 └── README.md
 ```
 
@@ -34,8 +41,8 @@ With no `rules`, `skills`, `agents`, or `commands` paths in the manifest, Cursor
 | --- | --- | --- |
 | `name` | `jstack` | Plugin id |
 | `displayName` | `Jstack` | Label in Customize |
-| `version` | `0.1.0` | Semantic version |
-| `description` | Cursor plugin skeleton. | One-line summary |
+| `version` | `0.2.0` | Semantic version |
+| `description` | Engineering skills and Thermos branch reviews. | One-line summary |
 | `author.name` | `jack-110` | Author |
 | `repository` | this repo | Source URL |
 | `keywords` | `cursor`, `plugin` | Discovery tags |
@@ -149,7 +156,7 @@ Publish from a public git repository at [cursor.com/marketplace/publish](https:/
 
 ## Load it in Codex
 
-`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same four skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke that skill as `$technical-writing`.
+`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same six skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke that skill as `$technical-writing`.
 
 Install it into the user Codex home, not this repo. The copy is what Codex loads when you open another directory. From the repo root:
 
@@ -165,3 +172,50 @@ The marketplace catalog for that install lives at `~/.codex/local-marketplaces/p
 ## Strict code quality review
 
 Invoke `$thermo-nuclear-code-quality-review` for a deep maintainability review of abstractions, large files, and complex branching. This skill runs only when explicitly requested in both Cursor and Codex.
+
+## Thermos branch reviews
+
+The [Thermos plugin from Cursor](https://github.com/cursor/plugins/tree/main/thermos) is integrated into jstack; no separate Thermos installation is needed.
+
+| Invocation | Review |
+| --- | --- |
+| `$thermos` | Combined correctness/security and maintainability review |
+| `$thermo-nuclear-review` | Bugs, breaking changes, security, developer experience, and feature-gate leaks |
+| `$thermo-nuclear-code-quality-review` | Structure, abstractions, branching complexity, and file growth |
+
+All three preserve upstream's explicit-only invocation in Cursor and Codex. For example: “Use $thermos to review this branch against origin/main” or “Use $thermos to review my uncommitted changes.” The workflow resolves the requested base instead of assuming every repository uses `main`.
+
+Cursor discovers the two review prompts in `agents/`. Codex loads the shared skills and passes the prompts to its available subagent tool. When subagents are unavailable, Thermos performs both reviews sequentially and reports that limitation. Reviews return findings; they do not change code or publish review comments unless requested.
+
+### Upstream attribution
+
+Adapted from `cursor/plugins/thermos` at commit [`b7b93c36be9bcc36a74db438e0fd385d660bc559`](https://github.com/cursor/plugins/tree/b7b93c36be9bcc36a74db438e0fd385d660bc559/thermos), copyright (c) 2026 Cursor, under the MIT license. The existing code-quality rubric is retained; jstack adds host-compatible orchestration, scope handling, and Codex invocation policies. Upstream branding and plugin manifests are not bundled because these components run under jstack.
+
+<details>
+<summary>Thermos upstream license notice</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 Cursor
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>

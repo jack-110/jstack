@@ -1,7 +1,7 @@
 {
   "name": "jstack",
-  "version": "0.1.0",
-  "description": "Sequence diagrams, technical writing, Socratic tutoring, and strict code quality reviews for a repository.",
+  "version": "0.2.0",
+  "description": "Sequence diagrams, technical writing, Socratic tutoring, and Thermos correctness, security, and code quality reviews.",
   "author": {
     "name": "jack-110",
     "url": "https://github.com/jack-110"
@@ -18,20 +18,23 @@
   "interface": {
     "displayName": "Jstack",
     "shortDescription": "Diagrams, docs, tutoring, and code reviews",
-    "longDescription": "Jstack packages four skills for engineers working in a repository. Flow Chart draws a Mermaid sequence diagram from the call chain at high, medium, or low detail. Technical writing applies a layered standard to docs, RFCs, READMEs, pull request descriptions, and commit messages, and runs only when you invoke it. Socratic Tutor teaches a topic by questioning, with a skill map and a final assessment, and starts only when you ask to be taught or drilled. Thermo-Nuclear Code Quality Review performs an explicitly requested strict maintainability audit of abstractions, large files, and complex branching. The skills read the repository and write diagrams or prose in the conversation. They do not call external services.",
+    "longDescription": "Jstack packages six shared skills for Cursor and Codex: Flow Chart, Technical Writing, Socratic Tutor, Thermo-Nuclear Review, Thermo-Nuclear Code Quality Review, and Thermos. Thermos combines correctness/security and maintainability reviews with parallel subagents when available, or sequential passes otherwise. Review skills run only when explicitly invoked and return evidence-backed findings without modifying code or posting comments.",
     "developerName": "jack-110",
     "category": "Developer Tools",
     "capabilities": [
       "Sequence diagrams",
       "Technical writing",
       "Socratic tutoring",
-      "Code quality reviews"
+      "Code quality reviews",
+      "Correctness and security reviews",
+      "Combined Thermos reviews"
     ],
     "websiteURL": "https://github.com/jack-110/jstack",
     "defaultPrompt": [
       "Draw a sequence diagram for this API.",
       "Rewrite this doc so a tired engineer can read it.",
-      "Teach me this topic until I can do it on my own."
+      "Teach me this topic until I can do it on my own.",
+      "Use $thermos to review the current branch."
     ]
   }
 }

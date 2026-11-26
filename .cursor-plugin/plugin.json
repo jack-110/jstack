@@ -1,11 +1,14 @@
 {
   "name": "jstack",
   "displayName": "Jstack",
-  "version": "0.1.0",
-  "description": "Cursor plugin skeleton.",
+  "version": "0.2.0",
+  "description": "Sequence diagrams, technical writing, Socratic tutoring, and Thermos correctness, security, and code quality reviews.",
   "author": {
     "name": "jack-110"
   },
   "repository": "https://github.com/jack-110/jstack",
-  "keywords": ["cursor", "plugin"]
+  "keywords": [
+    "cursor",
+    "plugin"
+  ]
 }
