@@ -1,7 +1,7 @@
 {
   "name": "jstack",
-  "version": "0.2.0",
-  "description": "Sequence diagrams, technical writing, Socratic tutoring, and Thermos correctness, security, and code quality reviews.",
+  "version": "0.3.0",
+  "description": "Sequence diagrams, SVG diagrams, technical writing, scenario documentation, Socratic tutoring, and Thermos correctness, security, and code quality reviews.",
   "author": {
     "name": "jack-110",
     "url": "https://github.com/jack-110"
@@ -10,6 +10,7 @@
   "keywords": [
     "skills",
     "sequence-diagram",
+    "svg-diagram",
     "technical-writing",
     "tutoring",
     "code-review"
@@ -18,12 +19,14 @@
   "interface": {
     "displayName": "Jstack",
     "shortDescription": "Diagrams, docs, tutoring, and code reviews",
-    "longDescription": "Jstack packages six shared skills for Cursor and Codex: Flow Chart, Technical Writing, Socratic Tutor, Thermo-Nuclear Review, Thermo-Nuclear Code Quality Review, and Thermos. Thermos combines correctness/security and maintainability reviews with parallel subagents when available, or sequential passes otherwise. Review skills run only when explicitly invoked and return evidence-backed findings without modifying code or posting comments.",
+    "longDescription": "Jstack packages eight shared skills for Cursor and Codex: Flow Chart, SVG Diagram, Technical Writing, Scenario Doc, Socratic Tutor, Thermo-Nuclear Review, Thermo-Nuclear Code Quality Review, and Thermos. SVG Diagram draws hand-placed architecture, flowchart, sequence, data-flow, and lifecycle figures and includes a zero-dependency linter. Thermos combines correctness/security and maintainability reviews with parallel subagents when available, or sequential passes otherwise. Review skills run only when explicitly invoked and return evidence-backed findings without modifying code or posting comments.",
     "developerName": "jack-110",
     "category": "Developer Tools",
     "capabilities": [
       "Sequence diagrams",
+      "SVG diagrams",
       "Technical writing",
+      "Scenario documentation",
       "Socratic tutoring",
       "Code quality reviews",
       "Correctness and security reviews",
@@ -32,6 +35,7 @@
     "websiteURL": "https://github.com/jack-110/jstack",
     "defaultPrompt": [
       "Draw a sequence diagram for this API.",
+      "Draw this architecture as an SVG.",
       "Rewrite this doc so a tired engineer can read it.",
       "Teach me this topic until I can do it on my own.",
       "Use $thermos to review the current branch."

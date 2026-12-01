@@ -1,6 +1,6 @@
 # jstack
 
-Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `technical-writing/`, `socratic-tutor/`, `thermo-nuclear-code-quality-review/`, `thermo-nuclear-review/`, and `thermos/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
+Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `svg-diagram/`, `technical-writing/`, `scenario-doc/`, `socratic-tutor/`, `thermo-nuclear-code-quality-review/`, `thermo-nuclear-review/`, and `thermos/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
 
 ## Layout
 
@@ -13,8 +13,16 @@ jstack/
 ├── skills/
 │   ├── flow-chart/
 │   │   └── SKILL.md         # Flow chart skill
+│   ├── svg-diagram/
+│   │   ├── SKILL.md         # Hand-placed SVG diagrams
+│   │   ├── tools/svg-lint/  # Zero-dependency linter
+│   │   ├── assets/          # House-style example
+│   │   └── gallery/         # Ten lint-clean examples
 │   ├── technical-writing/
 │   │   ├── SKILL.md         # Technical writing skill
+│   │   └── agents/openai.yaml
+│   ├── scenario-doc/
+│   │   ├── SKILL.md         # Midend wiki process documentation
 │   │   └── agents/openai.yaml
 │   ├── socratic-tutor/
 │   │   └── SKILL.md         # Socratic tutor skill
@@ -41,8 +49,8 @@ With no `rules`, `skills`, `agents`, or `commands` paths in the manifest, Cursor
 | --- | --- | --- |
 | `name` | `jstack` | Plugin id |
 | `displayName` | `Jstack` | Label in Customize |
-| `version` | `0.2.0` | Semantic version |
-| `description` | Engineering skills and Thermos branch reviews. | One-line summary |
+| `version` | `0.3.0` | Semantic version |
+| `description` | Engineering skills, SVG diagrams, and Thermos branch reviews. | One-line summary |
 | `author.name` | `jack-110` | Author |
 | `repository` | this repo | Source URL |
 | `keywords` | `cursor`, `plugin` | Discovery tags |
@@ -156,7 +164,7 @@ Publish from a public git repository at [cursor.com/marketplace/publish](https:/
 
 ## Load it in Codex
 
-`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same six skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke that skill as `$technical-writing`.
+`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same eight skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke it as `$technical-writing`. Scenario Doc also requires explicit invocation. Use `$scenario-doc` when documenting a process in the midend wiki.
 
 Install it into the user Codex home, not this repo. The copy is what Codex loads when you open another directory. From the repo root:
 
@@ -167,7 +175,23 @@ codex plugin marketplace add ~/.codex/local-marketplaces/personal
 codex plugin add jstack@personal
 ```
 
-The marketplace catalog for that install lives at `~/.codex/local-marketplaces/personal/.agents/plugins/marketplace.json`. After you change a skill here, run the `rsync` again and restart Codex. In any thread, ask for a sequence diagram or a tutoring session, or invoke a skill by name: `$flow-chart`, `$technical-writing`, `$socratic-tutor`.
+The marketplace catalog for that install lives at `~/.codex/local-marketplaces/personal/.agents/plugins/marketplace.json`. After you change a skill here, run the `rsync` again and restart Codex. In any thread, ask for a sequence diagram, an SVG figure, or a tutoring session, or invoke a skill by name: `$flow-chart`, `$svg-diagram`, `$technical-writing`, `$socratic-tutor`.
+
+## SVG diagrams
+
+`$svg-diagram` draws architecture, flowchart, sequence, data-flow, and lifecycle figures as hand-placed SVG, in one linted house style. Invoke it by name, or ask for an SVG diagram. Mermaid sequence diagrams stay on `$flow-chart`.
+
+The linter has no dependencies. From the repo root:
+
+```bash
+node skills/svg-diagram/tools/svg-lint/bin/svg-lint.mjs diagram.svg
+```
+
+`0 errors, 0 warnings` is the only pass. Gallery and house-style examples live under `skills/svg-diagram/`.
+
+### Upstream attribution
+
+Vendored from [`bybit-exchange/svg-diagram`](https://github.com/bybit-exchange/svg-diagram) at commit [`c30c9e3bc9a70f2b77b60c7ea27157de3a88d81a`](https://github.com/bybit-exchange/svg-diagram/tree/c30c9e3bc9a70f2b77b60c7ea27157de3a88d81a), copyright (c) 2026 bybit-exchange, under the MIT license. The license notice ships in `skills/svg-diagram/LICENSE`. The `lint:svg:all` script lists `assets/` and `gallery/` directly so it still checks this copy when the skill is not the git root.
 
 ## Strict code quality review
 
