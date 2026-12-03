@@ -1,8 +1,8 @@
 {
   "name": "jstack",
   "displayName": "Jstack",
-  "version": "0.3.0",
-  "description": "Sequence diagrams, SVG diagrams, technical writing, scenario documentation, Socratic tutoring, and Thermos correctness, security, and code quality reviews.",
+  "version": "0.4.0",
+  "description": "Sequence diagrams, SVG diagrams, technical writing, scenario documentation, Socratic tutoring, merge conflict resolution, and Thermos correctness, security, and code quality reviews.",
   "author": {
     "name": "jack-110"
   },

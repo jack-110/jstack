@@ -1,6 +1,6 @@
 # jstack
 
-Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `svg-diagram/`, `technical-writing/`, `scenario-doc/`, `socratic-tutor/`, `thermo-nuclear-code-quality-review/`, `thermo-nuclear-review/`, and `thermos/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
+Plugin for Cursor and Codex. Cursor reads `.cursor-plugin/`. Codex reads `.codex-plugin/`. Both hosts use the same `skills/` directory: `flow-chart/`, `svg-diagram/`, `technical-writing/`, `scenario-doc/`, `socratic-tutor/`, `fix-merge-conflicts/`, `thermo-nuclear-code-quality-review/`, `thermo-nuclear-review/`, and `thermos/`. Add other component files under the directories below when you are ready. Names are lowercase kebab-case.
 
 ## Layout
 
@@ -26,6 +26,8 @@ jstack/
 │   │   └── agents/openai.yaml
 │   ├── socratic-tutor/
 │   │   └── SKILL.md         # Socratic tutor skill
+│   ├── fix-merge-conflicts/
+│   │   └── SKILL.md         # Non-interactive merge conflict resolution
 │   ├── thermo-nuclear-review/
 │   │   ├── SKILL.md         # Correctness and security review
 │   │   └── agents/openai.yaml
@@ -49,8 +51,8 @@ With no `rules`, `skills`, `agents`, or `commands` paths in the manifest, Cursor
 | --- | --- | --- |
 | `name` | `jstack` | Plugin id |
 | `displayName` | `Jstack` | Label in Customize |
-| `version` | `0.3.0` | Semantic version |
-| `description` | Engineering skills, SVG diagrams, and Thermos branch reviews. | One-line summary |
+| `version` | `0.4.0` | Semantic version |
+| `description` | Sequence diagrams, SVG diagrams, technical writing, scenario documentation, Socratic tutoring, merge conflict resolution, and Thermos correctness, security, and code quality reviews. | One-line summary |
 | `author.name` | `jack-110` | Author |
 | `repository` | this repo | Source URL |
 | `keywords` | `cursor`, `plugin` | Discovery tags |
@@ -164,7 +166,7 @@ Publish from a public git repository at [cursor.com/marketplace/publish](https:/
 
 ## Load it in Codex
 
-`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same eight skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke it as `$technical-writing`. Scenario Doc also requires explicit invocation. Use `$scenario-doc` when documenting a process in the midend wiki.
+`.codex-plugin/plugin.json` is the Codex manifest. It points `skills` at `./skills/`, so Codex loads the same nine skills Cursor does. `technical-writing` stays explicit-only: Cursor reads `disable-model-invocation` in `SKILL.md`, and Codex reads `policy.allow_implicit_invocation: false` in `skills/technical-writing/agents/openai.yaml`. Invoke it as `$technical-writing`. Scenario Doc also requires explicit invocation. Use `$scenario-doc` when documenting a process in the midend wiki.
 
 Install it into the user Codex home, not this repo. The copy is what Codex loads when you open another directory. From the repo root:
 
@@ -175,7 +177,17 @@ codex plugin marketplace add ~/.codex/local-marketplaces/personal
 codex plugin add jstack@personal
 ```
 
-The marketplace catalog for that install lives at `~/.codex/local-marketplaces/personal/.agents/plugins/marketplace.json`. After you change a skill here, run the `rsync` again and restart Codex. In any thread, ask for a sequence diagram, an SVG figure, or a tutoring session, or invoke a skill by name: `$flow-chart`, `$svg-diagram`, `$technical-writing`, `$socratic-tutor`.
+The marketplace catalog for that install lives at `~/.codex/local-marketplaces/personal/.agents/plugins/marketplace.json`. After you change a skill here, run the `rsync` again and restart Codex. In any thread, ask for a sequence diagram, an SVG figure, or a tutoring session, or invoke a skill by name: `$flow-chart`, `$svg-diagram`, `$technical-writing`, `$socratic-tutor`, `$fix-merge-conflicts`.
+
+## Merge conflicts
+
+`$fix-merge-conflicts` resolves unresolved merge conflicts without an interactive mergetool. It keeps the edits small, prefers both sides when that still compiles, regenerates lockfiles with the package manager, runs compile, lint, and the relevant tests, then stages the resolved files. It does not push or tag.
+
+Ask for it when a branch still has conflict markers, or invoke `$fix-merge-conflicts`.
+
+### Upstream attribution
+
+Vendored from [`cursor/plugins` cursor-team-kit](https://github.com/cursor/plugins/tree/ee0b0d82edfc0b352f78943a4703b7866d0f98e6/cursor-team-kit/skills/fix-merge-conflicts) at commit [`ee0b0d82edfc0b352f78943a4703b7866d0f98e6`](https://github.com/cursor/plugins/tree/ee0b0d82edfc0b352f78943a4703b7866d0f98e6/cursor-team-kit/skills/fix-merge-conflicts), copyright (c) 2026 Cursor, under the MIT license. The license notice is the same one recorded under Thermos upstream attribution.
 
 ## SVG diagrams
 

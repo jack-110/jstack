@@ -1,7 +1,7 @@
 {
   "name": "jstack",
-  "version": "0.3.0",
-  "description": "Sequence diagrams, SVG diagrams, technical writing, scenario documentation, Socratic tutoring, and Thermos correctness, security, and code quality reviews.",
+  "version": "0.4.0",
+  "description": "Sequence diagrams, SVG diagrams, technical writing, scenario documentation, Socratic tutoring, merge conflict resolution, and Thermos correctness, security, and code quality reviews.",
   "author": {
     "name": "jack-110",
     "url": "https://github.com/jack-110"
@@ -18,8 +18,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Jstack",
-    "shortDescription": "Diagrams, docs, tutoring, and code reviews",
-    "longDescription": "Jstack packages eight shared skills for Cursor and Codex: Flow Chart, SVG Diagram, Technical Writing, Scenario Doc, Socratic Tutor, Thermo-Nuclear Review, Thermo-Nuclear Code Quality Review, and Thermos. SVG Diagram draws hand-placed architecture, flowchart, sequence, data-flow, and lifecycle figures and includes a zero-dependency linter. Thermos combines correctness/security and maintainability reviews with parallel subagents when available, or sequential passes otherwise. Review skills run only when explicitly invoked and return evidence-backed findings without modifying code or posting comments.",
+    "shortDescription": "Diagrams, docs, tutoring, reviews, and merge conflicts",
+    "longDescription": "Jstack packages nine shared skills for Cursor and Codex: Flow Chart, SVG Diagram, Technical Writing, Scenario Doc, Socratic Tutor, Fix Merge Conflicts, Thermo-Nuclear Review, Thermo-Nuclear Code Quality Review, and Thermos. SVG Diagram draws hand-placed architecture, flowchart, sequence, data-flow, and lifecycle figures and includes a zero-dependency linter. Fix Merge Conflicts resolves conflict markers, validates the build and tests, and stages the result without pushing. Thermos combines correctness/security and maintainability reviews with parallel subagents when available, or sequential passes otherwise. Review skills run only when explicitly invoked and return evidence-backed findings without modifying code or posting comments.",
     "developerName": "jack-110",
     "category": "Developer Tools",
     "capabilities": [
@@ -28,6 +28,7 @@
       "Technical writing",
       "Scenario documentation",
       "Socratic tutoring",
+      "Merge conflict resolution",
       "Code quality reviews",
       "Correctness and security reviews",
       "Combined Thermos reviews"
@@ -38,7 +39,8 @@
       "Draw this architecture as an SVG.",
       "Rewrite this doc so a tired engineer can read it.",
       "Teach me this topic until I can do it on my own.",
-      "Use $thermos to review the current branch."
+      "Use $thermos to review the current branch.",
+      "Resolve the merge conflicts on this branch."
     ]
   }
 }
